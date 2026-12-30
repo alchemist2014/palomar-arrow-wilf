@@ -1,0 +1,95 @@
+version: v0.4
+
+project:
+  name: "The arrow patterns (12;3->3) and (23;1->1) are arrow-Wilf-equivalent"
+  description: "A Lean 4 formalization of an independent proof that the two counts |S_n(12;3->3)| and |S_n(23;1->1)| agree for every n >= 1. Zhou and Yu (arXiv:2609.29392) give the two counts as different double sums (Theorems 3.1 and 5.5) and leave the equality open. Here A n and B n are the two right-hand sides; arrow_wilf proves A n = B n for n >= 1 by reducing both to a common alternating double sum, and closed_form gives the common value d n + sum_k (n-1-2k)! C(n-1-k,k) = d n + sum_k (n-1-k)!/k! (OEIS A003470(n-1))."
+  authors:
+    - Jamar Johnson
+  responsible_maintainers:
+    - Jamar Johnson
+  license: Apache-2.0
+
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 05A05
+
+sources:
+  - title: "trureturing: Zhou-Yu arrow-Wilf equivalence problem page"
+    authors:
+      - the-omega-institute/trureturing
+    id: https://the-omega-institute.github.io/trureturing-mdbook/Problems/zhou-yu-arrow-wilf-equivalence.html
+    type: web discussion
+    relationship: independently-proves
+    note: "Proved the equivalence earlier (last changed Sep 26, 2026) through a different common sum. This repository is an independent proof with a Lean check; no priority is claimed for the closed form."
+  - title: "Arrow-Wilf equivalences and enumerative results for short arrow patterns"
+    authors:
+      - R. D. P. Zhou
+      - X. Yu
+    id: arXiv:2609.29392
+    type: paper
+    relationship: background
+    note: "Theorems 3.1 and 5.5 give the two double sums for |S_n(12;3->3)| and |S_n(23;1->1)| and leave the equivalence as an open problem."
+
+status:
+  scope: "Complete proof of the equivalence of the two published formulas (arrow_wilf) and of the closed form (closed_form); no sorry in the Solution. The formalization takes Theorems 3.1 and 5.5 of Zhou-Yu as the definitions of A and B and does not formalize arrow patterns."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: "ArrowWilf.arrow_wilf"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ArrowWilf.closed_form"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - claude-mythos-5-2
+      framework: "Claude Code"
+      tool_setup: "Claude Code with Lean 4 and Mathlib; the Lean kernel checked the proofs."
+      notes: "The proof and its Lean formalization were produced by Claude Mythos 5.2 (claude-mythos-5-2) running in Claude Code, directed by Jamar Johnson (GitHub alchemist2014), 2026-11-29."
+  notes: "One automated system wrote the proof; the author directed the work; the Lean build and the axioms were checked by automated tools."
+
+fidelity:
+  divergences: "None for the two statements: A and B are the right-hand sides of Theorems 3.1 and 5.5 of Zhou-Yu as published. The formalization does not formalize arrow-pattern avoidance itself; it proves the equality of the two published formulas."
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: "No separate review of the statements was performed before submission. The Lean kernel accepted the proofs; #print axioms reports propext, Classical.choice and Quot.sound."
+
+alignment:
+  namespace: ArrowWilf
+  statements:
+    - source: "Zhou-Yu arXiv:2609.29392: equality of the counts of S_n(12;3->3) and S_n(23;1->1)"
+      lean: "ArrowWilf.arrow_wilf"
+      module: "Solution"
+      status: proved
+      note: "The Challenge states the same proposition with a sorry; the Solution proves it."
+    - source: "Zhou-Yu arXiv:2609.29392: the common closed form"
+      lean: "ArrowWilf.closed_form"
+      module: "Solution"
+      status: proved
+      note: ""
+
+acknowledgements: "R. D. P. Zhou and X. Yu for the problem; the Omega Institute's trureturing project for the earlier proof."

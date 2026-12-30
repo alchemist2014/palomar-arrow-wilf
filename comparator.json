@@ -1,0 +1,9 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ArrowWilf.arrow_wilf",
+    "ArrowWilf.closed_form"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
