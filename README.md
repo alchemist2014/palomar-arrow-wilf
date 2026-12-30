@@ -1,5 +1,7 @@
 # The arrow patterns (12;3->3) and (23;1->1) are arrow-Wilf-equivalent
 
+Formal verification overview: https://alchemist2014.github.io/verification.html (no manuscript page yet)
+
 A Lean 4 proof that the two published double-sum formulas for |S_n(12;3->3)| and |S_n(23;1->1)|
 agree for every n >= 1 (arrow-pattern avoidance itself is not formalized). Zhou and Yu
 (arXiv:2609.29392) give the two counts as different double sums (Theorems 3.1 and 5.5) and
