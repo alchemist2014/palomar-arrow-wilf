@@ -39,3 +39,5 @@ The proof and its Lean formalization were produced by Claude Mythos 5.2 (`claude
 running in Claude Code, directed by Jamar Johnson (GitHub alchemist2014), on 2026-11-29.
 The author directed the work; the Lean build and the axioms were checked by automated tools.
 Correctness rests on the Lean kernel check, not on the model.
+
+Paper: https://alchemist2014.github.io/papers/the-arrow-patterns-12-33-and-23-11-are/ (DOI: https://doi.org/10.5281/zenodo.24651810)
