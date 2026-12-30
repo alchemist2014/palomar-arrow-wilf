@@ -1,18 +1,22 @@
 # The arrow patterns (12;3->3) and (23;1->1) are arrow-Wilf-equivalent
 
-A Lean 4 proof that the counts |S_n(12;3->3)| and |S_n(23;1->1)| agree for every n >= 1.
-Zhou and Yu (arXiv:2609.29392) give the two counts as different double sums (Theorems 3.1
-and 5.5) and leave the equality open. Here `A n` and `B n` are the two right-hand sides.
+A Lean 4 proof that the two published double-sum formulas for |S_n(12;3->3)| and |S_n(23;1->1)|
+agree for every n >= 1 (arrow-pattern avoidance itself is not formalized). Zhou and Yu
+(arXiv:2609.29392) give the two counts as different double sums (Theorems 3.1 and 5.5) and
+leave the equality open. Here `A n` and `B n` are the two right-hand sides.
 
 - `arrow_wilf`: for n >= 1, A n = B n.
 - `closed_form`: for n >= 1, A n = d n + sum_k (n-1-2k)! C(n-1-k,k) = d n + sum_k (n-1-k)!/k!
-  (the sum is OEIS A003470(n-1); values 1, 2, 5, 17, 75, 412, 2707, 20657, ...).
+  (the sum is OEIS A003470(n-1): 1, 1, 3, 8, 31, 147, ...; the values of A n are
+  1, 2, 5, 17, 75, 412, 2707, 20657, ...).
 
 ## Prior work
 
 The equivalence is not new: the Omega Institute's trureturing project proved it earlier
-(problem page, Sep 26 2026) through a different common sum. This repository is an
-independent proof with a Lean check; no priority is claimed for the closed form.
+(problem page, Sep 26 2026; Lean theorem `result` in ArrowWilfEquivalence.lean, commit
+ac22d40) through the same common sum by a different route (its E_n equals M (n-1)
+term-for-term). This repository is an independent proof with a Lean check; no priority is
+claimed for the closed form.
 
 ## Files
 

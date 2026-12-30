@@ -16,13 +16,13 @@ classification:
     - 05A05
 
 sources:
-  - title: "trureturing: Zhou-Yu arrow-Wilf equivalence problem page"
+  - title: "trureturing: Zhou-Yu arrow-Wilf equivalence problem page (the-omega-institute/trureturing)"
     authors:
-      - the-omega-institute/trureturing
+      - Lexa
     id: https://the-omega-institute.github.io/trureturing-mdbook/Problems/zhou-yu-arrow-wilf-equivalence.html
     type: web discussion
     relationship: independently-proves
-    note: "Proved the equivalence earlier (last changed Sep 26, 2026) through a different common sum. This repository is an independent proof with a Lean check; no priority is claimed for the closed form."
+    note: "Proved the equivalence earlier (last changed Sep 26, 2026; Lean theorem result in ArrowWilfEquivalence.lean, commit ac22d40) through the same common sum by a different route: its E_n equals M (n-1) term-for-term. This repository is an independent proof with a Lean check; no priority is claimed for the closed form."
   - title: "Arrow-Wilf equivalences and enumerative results for short arrow patterns"
     authors:
       - R. D. P. Zhou
@@ -67,29 +67,30 @@ automation:
         - claude-mythos-5-2
       framework: "Claude Code"
       tool_setup: "Claude Code with Lean 4 and Mathlib; the Lean kernel checked the proofs."
-      notes: "The proof and its Lean formalization were produced by Claude Mythos 5.2 (claude-mythos-5-2) running in Claude Code, directed by Jamar Johnson (GitHub alchemist2014), 2026-11-29."
+      notes: "The proof and its Lean formalization were produced by Claude Mythos 5.2 (claude-mythos-5-2) running in Claude Code, directed by Jamar Johnson (GitHub alchemist2014), 2026-11-29. Kimi K3.1 Pro independently returned the same closed form (source repository PROVENANCE)."
   notes: "One automated system wrote the proof; the author directed the work; the Lean build and the axioms were checked by automated tools."
 
 fidelity:
   divergences: "None for the two statements: A and B are the right-hand sides of Theorems 3.1 and 5.5 of Zhou-Yu as published. The formalization does not formalize arrow-pattern avoidance itself; it proves the equality of the two published formulas."
 
 review:
-  status: "unchecked"
-  reviewers: []
-  notes: "No separate review of the statements was performed before submission. The Lean kernel accepted the proofs; #print axioms reports propext, Classical.choice and Quot.sound."
+  status: "agent-reviewed"
+  reviewers:
+    - "Hermes Agent subagent (independent statement check)"
+  notes: "A separate helper checked the definitions and statements against the source and the literature (Zhou-Yu arXiv:2609.29392, OEIS A003470, trureturing), reproduced the build, and reported PASS on statements, build and axioms (2026-12-30); it found one wording error in the prior-work note (the trureturing common sum is the same sum by a different route), fixed here. The Lean kernel accepted the proofs; #print axioms reports propext, Classical.choice and Quot.sound. No human review was performed before submission."
 
 alignment:
   namespace: ArrowWilf
   statements:
-    - source: "Zhou-Yu arXiv:2609.29392: equality of the counts of S_n(12;3->3) and S_n(23;1->1)"
+    - source: "Zhou-Yu arXiv:2609.29392 Theorems 3.1 and 5.5: equality of the counts of S_n(12;3->3) and S_n(23;1->1)"
       lean: "ArrowWilf.arrow_wilf"
       module: "Solution"
       status: proved
-      note: "The Challenge states the same proposition with a sorry; the Solution proves it."
-    - source: "Zhou-Yu arXiv:2609.29392: the common closed form"
+      note: "The Lean statement is the equality A n = B n of the two formula right-hand sides; arrow-pattern avoidance itself is not formalized. The Challenge states the same proposition with a sorry; the Solution proves it."
+    - source: "Zhou-Yu arXiv:2609.29392 Theorem 3.1: closed form of the (12;3->3) count (the equality with the (23;1->1) formula is left open in the paper)"
       lean: "ArrowWilf.closed_form"
       module: "Solution"
       status: proved
-      note: ""
+      note: "The closed form is derived here from Theorem 3.1; its value equals trureturing's d_n + E_n."
 
 acknowledgements: "R. D. P. Zhou and X. Yu for the problem; the Omega Institute's trureturing project for the earlier proof."
